@@ -1,0 +1,54 @@
+# Escopo do Projeto: Sistema de Gestão Financeira de Times de Futebol
+
+## Visão Geral
+Sistema web para gestão financeira e administrativa de múltiplos times de futebol amador/várzea. O sistema deve permitir que um administrador gerencie jogadores, mensalidades, despesas e visualize a saúde financeira de cada time independentemente (Multi-tenancy).
+
+## Objetivos
+- Centralizar a gestão financeira de 3 times distintos.
+- Prover transparência financeira através de uma área pública.
+- Facilitar a comunicação e cobrança de jogadores.
+
+## Requisitos Funcionais
+
+### 1. Multi-tenancy
+- Suporte a múltiplos times.
+- Separação lógica de dados (Jogadores, Financeiro) por time.
+- Acesso via URL específica (ex: `timeA.sistema.com` ou `sistema.com/timeA`) ou Subdomínio.
+
+### 2. Área Administrativa (Privada)
+- **Autenticação**: Login seguro para o administrador/financeiro.
+- **Gestão de Jogadores**:
+    - Cadastro com: Nome, Telefone, Data de Nascimento, Data de Entrada, Data de Saída, Status (Ativo/Inativo/Lesionado).
+- **Gestão Financeira**:
+    - **Mensalidades**: Definir valor padrão por time/jogador.
+    - **Receitas (Pagamentos)**: Lançar pagamento de mensalidade.
+        - Campos: Jogador, Valor (editável), Data, Forma (Pix/Dinheiro), Observação.
+    - **Despesas**: Lançar gastos do time.
+        - Campos: Valor, Descrição, Data, Comprovantes/Notas (Upload opcional).
+- **Relatórios**:
+    - Balancete Mensal (Entradas vs Saídas).
+    - Balancete Anual.
+    - Lista de Inadimplentes.
+- **Comunicação**:
+    - Envio de Email (via SMTP gratuíto/Hostinger).
+    - Envio de WhatsApp:
+        - Integração "Grátis": Geração de Links `wa.me` pré-preenchidos para envio manual.
+        - (Opcional) Investigar APIs gratuitas/low-cost para envio automático, cientes das limitações em hospedagem compartilhada.
+    - Tipos de msg: Cobrança, Mensalidade em aberto, Feliz Aniversário, Boletim Mensal.
+
+### 3. Área Pública
+- Informações gerais do time.
+- **Transparência Financeira**:
+    - "Saúde do Time": Gráficos simples ou totais de caixa (Saldo Atual, Arrecadação Mês).
+    - Opção de ocultar detalhes sensíveis.
+
+## Requisitos Não-Funcionais
+- **Hospedagem**: Servidor Compartilhado (Hostinger).
+- **Banco de Dados**: MySQL.
+- **Linguagem**: PHP 8+.
+- **Padrões de Projeto**: MVC, SOLID, Clean Code.
+- **Design**: Responsivo (Mobile-first), Interface Limpa e Moderna.
+
+## Restrições
+- Baixo custo de manutenção (evitar serviços pagos de SMS/WhatsApp se possível).
+- Hospedagem compartilhada limita uso de filas (Queues) de longa duração e Node.js.

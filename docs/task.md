@@ -1,0 +1,25 @@
+# Tarefas do Projeto - Sistema Financeiro de Futebol
+
+- [ ] Definição e Planejamento
+    - [x] Criar documentação inicial (Escopo, Regras, Tarefas) <!-- id: 0 -->
+    - [x] Definir Stack Tecnológico (Aprovado) <!-- id: 1 -->
+    - [x] Configurar Ambiente de Desenvolvimento Local (Sail) <!-- id: 2 -->
+- [ ] Configuração do Projeto (Laravel)
+    - [x] Instalar Laravel <!-- id: 3 -->
+    - [x] Configurar Banco de Dados (MySQL) (Schema Definido) <!-- id: 4 -->
+    - [/] Configurar Multi-tenancy (Models/Migrations Prontos) <!-- id: 5 -->
+    - [/] Configurar Autenticação (Admin) (Instalando Breeze) <!-- id: 6 -->
+- [ ] Desenvolvimento - Área Administrativa
+    - [x] CRUD de Jogadores (Controller/View criados) <!-- id: 7 -->
+    - [x] Gestão de Mensalidades (Configuração, Geração em Massa e Resumo/Matrix) <!-- id: 8 -->
+    - [/] Lançamento de Pagamentos (Pix/Dinheiro) (Controller criado) <!-- id: 9 -->
+    - [/] Lançamento de Despesas (Controller criado) <!-- id: 10 -->
+    - [ ] Relatórios e Balancetes <!-- id: 11 -->
+    - [ ] Sistema de Notificações (Email/WhatsApp Links) <!-- id: 12 -->
+    - [/] Integração UI (Menu e Layout Tailwind) <!-- id: 18 -->
+- [ ] Desenvolvimento - Área Pública
+    - [/] Página do Time (Info Básica) (Controller Criado) <!-- id: 13 -->
+    - [/] Visualização de Saúde Financeira (Resumo) <!-- id: 14 -->
+- [ ] Implantação
+    - [ ] Preparar Build para Hostinger <!-- id: 15 -->
+    - [ ] Testes Finais <!-- id: 16 -->

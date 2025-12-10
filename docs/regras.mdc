@@ -1,0 +1,44 @@
+# Regras do Projeto e Diretrizes Técnicas
+
+## Tecnologias Sugeridas
+- **Framework**: Laravel 10/11 (Recomendado) ou Slim PHP (Se preferir micro-framework).
+    - *Motivo*: Laravel já implementa padrões SOLID, PSRs, e facilita Multi-tenancy, Migrations e Segurança out-of-the-box. Roda bem na Hostinger.
+- **Banco de Dados**: MySQL 8.0 / MariaDB.
+- **Frontend**: Blade Templates (Nativo Laravel) + TailwindCSS ou Bootstrap 5 (para agilidade e design responsivo).
+
+## Padrões de Código (SOLID & Best Practices)
+1. **Single Responsibility Principle (SRP)**: Controllers devem ser magros. Regras de negócio complexas devem ir para `Services` ou `Actions`.
+2. **Dependency Injection**: Usar injeção de dependência via construtor, evitando `new Class()` no meio do código.
+3. **PSR12**: Seguir o padrão de estilo de código PHP (identação, chaves, etc).
+4. **Tipagem Forte**: Usar Type Hints em todos os métodos e propriedades (PHP 8 feature).
+5. **DTOs (Data Transfer Objects)**: Usar para passar dados entre Camadas (Controller -> Service), evitando passar Arrays associativos "mágicos".
+
+## Multi-tenancy
+- Utilizar uma coluna `team_id` em todas as tabelas sensíveis (jogadores, transações).
+- Utilizar `Global Scopes` (se Laravel) ou Middleware para filtrar automaticamente as queries pelo time atual.
+
+## Estrutura de Diretórios (Sugestão - DDD Simplificado ou MVC Padrão)
+Mantedremos o padrão MVC do Framework para facilitar manutenção, mas separando Serviços:
+```
+app/
+  Http/Controllers/
+  Models/
+  Services/ (Regras de Negócio)
+    FinancialService.php
+    PlayerService.php
+  Traits/
+    BelongsToTeam.php (Trait para multi-tenancy)
+```
+
+## Banco de Dados
+- Usar Migrations para versionamento do Schema.
+- Nomes de tabelas no plural (ex: `players`, `transactions`).
+- Chaves estrangeiras sempre definidas (`team_id`, `player_id`).
+
+## Segurança
+- Senhas sempre com Hash (Bcrypt/Argon2).
+- Proteção CSRF em todos os formulários.
+- Sanitização de Inputs na exibição (evitar XSS).
+
+## Ambiente Local
+- **Docker** (via Laravel Sail ou Docker Compose manual) para garantir paridade com produção (PHP, MySQL).
